@@ -15,19 +15,17 @@ trait Recommendable
 {
     public static function bootRecommendable()
     {
-        (new static())->registerRecommendableMacros();
+        static::registerRecommendableMacros();
     }
 
-    public function registerRecommendableMacros()
+    public static function registerRecommendableMacros()
     {
-        $self = $this;
-
-        BaseCollection::macro('recommendable', function () use ($self) {
-            return $self->makeRecommendable($this);
+        BaseCollection::macro('recommendable', function () {
+            return static::makeRecommendable($this);
         });
 
-        BaseCollection::macro('unrecommendable', function () use ($self) {
-            return $self->removeFromRecommendable($this);
+        BaseCollection::macro('unrecommendable', function () {
+            return static::removeFromRecommendable($this);
         });
     }
 
